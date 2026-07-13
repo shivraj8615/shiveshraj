@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shivesh Raj | System Architect Portfolio CLI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- CRT Scanlines and Screen Glass Effect -->
+    <div class="crt-overlay"></div>
+    <div class="crt-flicker"></div>
+    
+    <div class="terminal-container">
+        <!-- Terminal Header / Titlebar -->
+        <div class="terminal-header">
+            <div class="window-controls">
+                <span class="control close"></span>
+                <span class="control minimize"></span>
+                <span class="control maximize"></span>
+            </div>
+            <div class="title">shivesh_raj@mainframe: ~</div>
+            <div class="status-indicator">● ONLINE</div>
+        </div>
+        
+        <!-- Terminal Body -->
+        <div class="terminal-body" id="terminal-body">
+            <!-- System Stats / Welcome Banner -->
+            <div class="ascii-art">
+  ____  _     _                 _       ____           _ 
+ / ___|| |__ (_)_   _____  ___| |__   |  _ \ __ _    (_)
+ \___ \| '_ \| \ \ / / _ \/ __| '_ \  | |_) / _` |   | |
+  ___) | | | | |\ V /  __/\__ \ | | | |  _ < (_| |   | |
+ |____/|_| |_|_| \_/ \___||___/_| |_| |_| \_\__,_|  _/ |
+                                                   |__/  
+            </div>
+            
+            <div class="system-specs">
+                <p>[SYSTEM INITIALIZED: SECURE CLIENT SHELL V4.0.1]</p>
+                <p>HOST: mainframe.shivesh.dev | OS: Architecture-V4-Core</p>
+                <p>ROLE: System Design & Architect @ Forbes Marshall</p>
+                <p>CREDENTIALS: B.Tech ME (SMVDU) | ML Dev (Nvidia) | Researcher (IITG)</p>
+                <p>Type <span class="highlight">help</span> to list available commands and start exploring.</p>
+                <p class="separator">========================================================</p>
+            </div>
+            
+            <!-- Dynamic Terminal Output Logs -->
+            <div id="terminal-output">
+                <!-- Welcome prompt message -->
+                <div class="output-line">
+                    <span class="prompt-user">guest@shivesh-portfolio:~$</span>
+                    <span class="command-entered">profile</span>
+                </div>
+                <div class="output-content">
+                    <p class="section-title">ABOUT SHIVESH RAJ</p>
+                    <p>I am a Mechanical Engineer passionate about making processes smarter, faster, and more efficient through automation and digital transformation. With hands-on experience in Docker, Kubernetes, CI/CD pipelines, and cloud platforms (OCI & GCP), I specialize in bridging the gap between mechanical systems and cloud-native software solutions.</p>
+                    <p><strong>Core Strengths:</strong> Process Automation | Cloud-Native Deployments | CI/CD | Kubernetes | Mechanical Systems Optimization</p>
+                    <p class="tip">Type <span class="highlight">help</span> or <span class="highlight">experience</span> to see work history.</p>
+                </div>
+            </div>
+            
+            <!-- Terminal Interactive Input -->
+            <div class="input-line">
+                <span class="prompt-user">guest@shivesh-portfolio:~$</span>
+                <div class="input-container">
+                    <input type="text" id="terminal-input" autocomplete="off" autofocus spellcheck="false" placeholder="Type a command...">
+                    <div id="autocomplete-suggestion" class="suggestion-hint"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Terminal Footer controls -->
+        <div class="terminal-footer">
+            <div class="suggestions-bar">
+                <span class="label">Quick Commands:</span>
+                <button class="cmd-btn" onclick="runQuickCommand('help')">help</button>
+                <button class="cmd-btn" onclick="runQuickCommand('profile')">profile</button>
+                <button class="cmd-btn" onclick="runQuickCommand('experience')">experience</button>
+                <button class="cmd-btn" onclick="runQuickCommand('projects')">projects</button>
+                <button class="cmd-btn" onclick="runQuickCommand('skills')">skills</button>
+                <button class="cmd-btn" onclick="runQuickCommand('certificates')">certificates</button>
+                <button class="cmd-btn" onclick="runQuickCommand('contact')">contact</button>
+                <button class="cmd-btn" onclick="runQuickCommand('clear')">clear</button>
+            </div>
+            <div class="speed-control">
+                <span>Text Speed:</span>
+                <label><input type="radio" name="speed" value="typing" checked> Normal</label>
+                <label><input type="radio" name="speed" value="instant"> Instant</label>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/terminal.js') }}"></script>
+</body>
+</html>

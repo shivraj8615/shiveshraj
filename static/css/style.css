@@ -1,0 +1,408 @@
+:root {
+    --bg-color: #030712;
+    --term-bg: rgba(17, 24, 39, 0.85);
+    --primary-color: #38bdf8; /* Cyber Cyan */
+    --secondary-color: #34d399; /* Phosphorus Green */
+    --accent-color: #fb7185; /* Neon Coral */
+    --warning-color: #fbbf24; /* Warning Amber */
+    --text-color: #f3f4f6; /* Terminal Off-White */
+    --prompt-color: #a78bfa; /* User violet */
+    --glow-color: rgba(56, 189, 248, 0.4);
+    --font-family: 'Fira Code', 'Share Tech Mono', monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    background-image: radial-gradient(circle at 50% 50%, #0f172a 0%, #030712 100%);
+    color: var(--text-color);
+    font-family: var(--font-family);
+    font-size: 14px;
+    line-height: 1.6;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* CRT Screen Effects */
+.crt-overlay {
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 4px, 6px 100%;
+    z-index: 999;
+}
+
+.crt-flicker {
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(18, 16, 16, 0.05);
+    opacity: 0.15;
+    z-index: 998;
+    animation: flicker 0.15s infinite;
+}
+
+@keyframes flicker {
+    0% { opacity: 0.15; }
+    50% { opacity: 0.13; }
+    100% { opacity: 0.16; }
+}
+
+/* Main Terminal Window Frame */
+.terminal-container {
+    width: 90vw;
+    height: 85vh;
+    max-width: 1000px;
+    max-height: 750px;
+    background: var(--term-bg);
+    border: 1px solid var(--primary-color);
+    box-shadow: 0 0 25px var(--glow-color), inset 0 0 15px rgba(0,0,0,0.8);
+    border-radius: 8px;
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Header bar */
+.terminal-header {
+    background: rgba(15, 23, 42, 0.9);
+    padding: 10px 15px;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+}
+
+.window-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.window-controls .control {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.window-controls .close { background-color: #ef4444; }
+.window-controls .minimize { background-color: #eab308; }
+.window-controls .maximize { background-color: #22c55e; }
+
+.terminal-header .title {
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.terminal-header .status-indicator {
+    color: var(--secondary-color);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 5px var(--secondary-color);
+}
+
+/* Terminal Body Scrollable Area */
+.terminal-body {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar for terminal body */
+.terminal-body::-webkit-scrollbar {
+    width: 8px;
+}
+.terminal-body::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.3);
+}
+.terminal-body::-webkit-scrollbar-thumb {
+    background: rgba(56, 189, 248, 0.3);
+    border-radius: 4px;
+}
+.terminal-body::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
+
+/* ASCII & Specs */
+.ascii-art {
+    white-space: pre;
+    color: var(--primary-color);
+    font-size: 10px;
+    line-height: 1.2;
+    text-shadow: 0 0 5px var(--primary-color);
+    overflow-x: auto;
+    margin-bottom: 10px;
+}
+
+.system-specs {
+    color: var(--secondary-color);
+    text-shadow: 0 0 4px rgba(52, 211, 153, 0.4);
+    font-size: 13px;
+}
+
+.system-specs p {
+    margin-bottom: 4px;
+}
+
+.separator {
+    color: rgba(56, 189, 248, 0.4);
+    margin-top: 8px;
+}
+
+/* Terminal Inputs/Outputs */
+.output-line {
+    display: flex;
+    gap: 10px;
+    font-weight: 500;
+}
+
+.prompt-user {
+    color: var(--prompt-color);
+    white-space: nowrap;
+    text-shadow: 0 0 3px rgba(167, 139, 250, 0.4);
+}
+
+.command-entered {
+    color: var(--text-color);
+}
+
+.output-content {
+    padding-left: 15px;
+    margin-top: -5px;
+    margin-bottom: 10px;
+}
+
+.output-content p {
+    margin-bottom: 8px;
+}
+
+/* Highlighting and colors */
+.highlight {
+    color: var(--primary-color);
+    text-shadow: 0 0 4px var(--primary-color);
+}
+
+.section-title {
+    color: var(--warning-color);
+    font-weight: bold;
+    border-bottom: 1px dashed rgba(251, 191, 36, 0.4);
+    padding-bottom: 3px;
+    margin-bottom: 10px !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.tip {
+    font-size: 12px;
+    color: #9ca3af;
+    font-style: italic;
+}
+
+.error-text {
+    color: var(--accent-color);
+    text-shadow: 0 0 5px var(--accent-color);
+}
+
+.success-text {
+    color: var(--secondary-color);
+    text-shadow: 0 0 5px var(--secondary-color);
+}
+
+/* Interactive Input Line */
+.input-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid rgba(56, 189, 248, 0.1);
+}
+
+.input-container {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+#terminal-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-color);
+    font-family: var(--font-family);
+    font-size: 14px;
+    caret-color: var(--primary-color);
+    position: relative;
+    z-index: 2;
+}
+
+.suggestion-hint {
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: rgba(243, 244, 246, 0.3);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Footer / Quick Commands */
+.terminal-footer {
+    background: rgba(15, 23, 42, 0.95);
+    border-top: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.suggestions-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.suggestions-bar .label {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.cmd-btn {
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--primary-color);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 3px 8px;
+    font-family: var(--font-family);
+    font-size: 11px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cmd-btn:hover {
+    background: var(--primary-color);
+    color: var(--bg-color);
+    box-shadow: 0 0 8px var(--primary-color);
+}
+
+.speed-control {
+    font-size: 11px;
+    color: #9ca3af;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.speed-control label {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.speed-control input {
+    cursor: pointer;
+}
+
+/* Structured outputs */
+.table-container {
+    overflow-x: auto;
+    margin: 10px 0;
+}
+
+.terminal-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.terminal-table th, .terminal-table td {
+    padding: 6px 12px;
+    text-align: left;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+.terminal-table th {
+    color: var(--warning-color);
+    background: rgba(251, 191, 36, 0.05);
+}
+
+.terminal-table tr:hover {
+    background: rgba(56, 189, 248, 0.05);
+}
+
+.card {
+    border: 1px solid rgba(52, 211, 153, 0.2);
+    background: rgba(52, 211, 153, 0.02);
+    padding: 10px 15px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+.card-title {
+    color: var(--secondary-color);
+    font-weight: bold;
+}
+
+.card-subtitle {
+    color: #9ca3af;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+/* Animations */
+.cursor-blink {
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    from, to { color: transparent }
+    50% { color: var(--primary-color) }
+}
+
+@media (max-width: 600px) {
+    .ascii-art {
+        display: none;
+    }
+    .terminal-container {
+        width: 100vw;
+        height: 100vh;
+        max-height: none;
+        max-width: none;
+        border: none;
+        border-radius: 0;
+    }
+    body {
+        padding: 0;
+    }
+}
