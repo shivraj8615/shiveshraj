@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 import os
 
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, Response, jsonify, render_template, request
 
 import db
 import mailer
@@ -46,6 +46,28 @@ def health():
     except Exception as exc:
         logger.exception("Health check failed")
         return jsonify({"status": "error", "detail": str(exc)}), 503
+
+
+@app.route("/googled15a12caf397fafa.html")
+def google_site_verification():
+    return Response("google-site-verification: googled15a12caf397fafa.html", mimetype="text/html")
+
+
+@app.route("/robots.txt")
+def robots_txt():
+    body = "User-agent: *\nAllow: /\nDisallow: /mcp\nDisallow: /auth/\nSitemap: https://shiveshraj.onrender.com/sitemap.xml\n"
+    return Response(body, mimetype="text/plain")
+
+
+@app.route("/sitemap.xml")
+def sitemap_xml():
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        '  <url><loc>https://shiveshraj.onrender.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>\n'
+        '</urlset>\n'
+    )
+    return Response(xml, mimetype="application/xml")
 
 
 @app.route("/")
