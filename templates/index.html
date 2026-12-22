@@ -4,14 +4,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="googled15a12caf397fafa">
-    <meta name="description" content="{{ profile.full_name }} - {{ profile.headline }}. Portfolio of projects, engineering automation, AI/ML, cloud architecture, and certifications.">
-    <meta name="robots" content="index, follow">
-    <meta property="og:title" content="{{ profile.full_name }} | Portfolio Terminal">
+    <meta name="author" content="{{ profile.full_name }}">
+    <meta name="description" content="{{ profile.full_name }} — {{ profile.headline }}. Digital Manufacturing, Engineering Automation, AI/ML, LLMs, RAG, Computer Vision, Docker, Kubernetes, OCI & GCP Portfolio.">
+    <meta name="keywords" content="Shivesh Raj, System Architect, Mechanical Engineer, Digital Manufacturing, Engineering Automation, AI, ML, RAG, Computer Vision, Docker, Kubernetes, CockroachDB, Forbes Marshall, SMVDU, IIT Guwahati, NVIDIA">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <meta name="theme-color" content="#0a0f0d">
+    <meta property="og:site_name" content="{{ profile.full_name }} Portfolio">
+    <meta property="og:title" content="{{ profile.full_name }} | {{ profile.role_banner or profile.headline }}">
     <meta property="og:description" content="{{ profile.headline }}">
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="profile">
     <meta property="og:url" content="https://shiveshraj.onrender.com/">
+    <meta property="og:locale" content="en_IN">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ profile.full_name }} | Portfolio Terminal">
+    <meta name="twitter:description" content="{{ profile.headline }}">
     <link rel="canonical" href="https://shiveshraj.onrender.com/">
-    <title>Shivesh Raj | System Architect Portfolio CLI</title>
+    <title>{{ profile.full_name }} | System Architect &amp; Digital Manufacturing Portfolio</title>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": {{ profile.full_name | tojson }},
+      "jobTitle": {{ (profile.role_banner or profile.headline) | tojson }},
+      "description": {{ profile.headline | tojson }},
+      "url": "https://shiveshraj.onrender.com/",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Forbes Marshall"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Shri Mata Vaishno Devi University (SMVDU)"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Pune",
+        "addressRegion": "Maharashtra",
+        "addressCountry": "IN"
+      },
+      "sameAs": [
+        {{ (profile.linkedin_url or '') | tojson }},
+        {{ (profile.github_url or '') | tojson }}
+      ],
+      "knowsAbout": [
+        {% for s in skills %}
+          {{ s.category | tojson }}{% if not loop.last %},{% endif %}
+        {% endfor %}
+      ]
+    }
+    </script>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -102,5 +143,43 @@
     </div>
     
     <script src="{{ url_for('static', filename='js/terminal.js') }}"></script>
+    <noscript>
+        <main>
+            <h1>{{ profile.full_name }} — {{ profile.headline }}</h1>
+            <p>{{ profile.bio }}</p>
+            <section>
+                <h2>Experience</h2>
+                <ul>
+                {% for exp in experience %}
+                    <li><strong>{{ exp.role }}</strong> at {{ exp.company }} ({{ exp.period_location }})</li>
+                {% endfor %}
+                </ul>
+            </section>
+            <section>
+                <h2>Projects</h2>
+                <ul>
+                {% for proj in projects %}
+                    <li><strong>{{ proj.title }}</strong>: {{ proj.description }} ({{ proj.skills }})</li>
+                {% endfor %}
+                </ul>
+            </section>
+            <section>
+                <h2>Skills</h2>
+                <ul>
+                {% for sk in skills %}
+                    <li><strong>{{ sk.category }}</strong>: {{ sk.tools }}</li>
+                {% endfor %}
+                </ul>
+            </section>
+            <section>
+                <h2>Education</h2>
+                <ul>
+                {% for edu in education %}
+                    <li><strong>{{ edu.degree }}</strong> — {{ edu.institution }} ({{ edu.period }})</li>
+                {% endfor %}
+                </ul>
+            </section>
+        </main>
+    </noscript>
 </body>
 </html>

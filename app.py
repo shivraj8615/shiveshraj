@@ -73,7 +73,18 @@ def sitemap_xml():
 @app.route("/")
 def index():
     profile = db.get_profile() or db.DEFAULT_PROFILE
-    return render_template("index.html", profile=profile)
+    skills = db.list_skills()
+    projects = db.list_projects(page=1, limit=10)["projects"]
+    experience = db.list_experience()
+    education = db.list_education()
+    return render_template(
+        "index.html",
+        profile=profile,
+        skills=skills,
+        projects=projects,
+        experience=experience,
+        education=education,
+    )
 
 
 @app.route("/api/profile", methods=["GET"])

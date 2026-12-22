@@ -142,6 +142,10 @@ def test_mcp_db_bearer_auth_enforced(monkeypatch):
 
 def test_unified_app_serves_web_and_protected_mcp(monkeypatch):
     monkeypatch.setattr(flask_app.db, "get_profile", lambda: {"full_name": "Shivesh Raj", "headline": "Architect"})
+    monkeypatch.setattr(flask_app.db, "list_skills", lambda: [{"category": "Cloud", "tools": "Docker"}])
+    monkeypatch.setattr(flask_app.db, "list_projects", lambda page=1, limit=10: {"projects": []})
+    monkeypatch.setattr(flask_app.db, "list_experience", lambda: [])
+    monkeypatch.setattr(flask_app.db, "list_education", lambda: [])
     monkeypatch.setattr(
         mcp_server.db,
         "verify_mcp_session_token",
