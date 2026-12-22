@@ -1,0 +1,289 @@
+[
+  {
+    "title": "API Testing Path",
+    "issuer": "Postman",
+    "date_issued": "Mar 2026",
+    "credential_id": "",
+    "skills": "API Development, Postman API"
+  },
+  {
+    "title": "Intro to AI Ethics",
+    "issuer": "Kaggle",
+    "date_issued": "Mar 2026",
+    "credential_id": "",
+    "skills": "Artificial Intelligence (AI)"
+  },
+  {
+    "title": "Fundamentals of MCP",
+    "issuer": "Hugging Face",
+    "date_issued": "Jan 2026",
+    "credential_id": "Shivraj8615",
+    "skills": "Artificial Intelligence (AI)"
+  },
+  {
+    "title": "Introduction to OSINT",
+    "issuer": "Security Blue Team",
+    "date_issued": "Nov 2025",
+    "credential_id": "431407948",
+    "skills": "OSNIT"
+  },
+  {
+    "title": "Professional Machine Learning Engineer Study Guide",
+    "issuer": "Google Cloud Skills Boost",
+    "date_issued": "Oct 2025",
+    "credential_id": "",
+    "skills": "Google Cloud Platform (GCP), Machine Learning"
+  },
+  {
+    "title": "Google Cloud Essentials",
+    "issuer": "Google Cloud Skills Boost",
+    "date_issued": "Nov 2021",
+    "credential_id": "aaf6e4c9-0fbc-409e-b4a0-3ccb6533daab/badges/1531373",
+    "skills": "Google Cloud Platform (GCP)"
+  },
+  {
+    "title": "Mastering Retrieval-Augmented Generation (RAG)",
+    "issuer": "Neo4j",
+    "date_issued": "Sep 2025",
+    "credential_id": "130da8be-8194-4a3d-9036-090f616fd8b0",
+    "skills": ""
+  },
+  {
+    "title": "Crash Course: Kubernetes For Absolute Beginners",
+    "issuer": "KodeKloud",
+    "date_issued": "Sep 2025",
+    "credential_id": "1ec14f1e-3cd3-4952-a350-fc938ce5c3aa",
+    "skills": ""
+  },
+  {
+    "title": "Crash Course: Docker For Absolute Beginners",
+    "issuer": "KodeKloud",
+    "date_issued": "Sep 2025",
+    "credential_id": "b444f554-5c16-49dd-adb0-2dccf979e4d4",
+    "skills": ""
+  },
+  {
+    "title": "Jenkins",
+    "issuer": "KodeKloud",
+    "date_issued": "Sep 2024",
+    "credential_id": "6025db3b-e3b4-4d97-bf15-2c293593cead",
+    "skills": ""
+  },
+  {
+    "title": "British Airways - Data Science Job Simulation",
+    "issuer": "Forage",
+    "date_issued": "Dec 2023",
+    "credential_id": "MQ4T27kWHxLi4aSsg",
+    "skills": ""
+  },
+  {
+    "title": "Cypher Fundamentals",
+    "issuer": "Neo4j",
+    "date_issued": "Oct 2023",
+    "credential_id": "45bcbef9-b371-4e1d-9241-3fdf45387907",
+    "skills": ""
+  },
+  {
+    "title": "Neo4j Fundamentals",
+    "issuer": "Neo4j",
+    "date_issued": "Oct 2023",
+    "credential_id": "00b98768-fe4d-4c8a-8b94-0efea8ccea58",
+    "skills": ""
+  },
+  {
+    "title": "GIT for Beginners",
+    "issuer": "KodeKloud",
+    "date_issued": "Sep 2023",
+    "credential_id": "2D144F8189E4-2D14496DE7B4-2D144940BD9C",
+    "skills": "Git, GitHub"
+  },
+  {
+    "title": "W&B 101",
+    "issuer": "United Latino Students Association",
+    "date_issued": "Sep 2023",
+    "credential_id": "81306408",
+    "skills": ""
+  },
+  {
+    "title": "Introduction to CAD, CAM, and Practical CNC Machining for Milling",
+    "issuer": "Autodesk",
+    "date_issued": "Aug 2023",
+    "credential_id": "",
+    "skills": ""
+  },
+  {
+    "title": "Postman API Fundamentals Student Expert",
+    "issuer": "Postman",
+    "date_issued": "Jun 2023",
+    "credential_id": "",
+    "skills": "fast api"
+  },
+  {
+    "title": "Dimensionality Reduction of Data",
+    "issuer": "Analytics Vidhya",
+    "date_issued": "Apr 2023",
+    "credential_id": "AVDH101850035",
+    "skills": "Statistical Data Analysis, Data Analysis"
+  },
+  {
+    "title": "Docker Training Course for the Absolute Beginner",
+    "issuer": "KodeKloud",
+    "date_issued": "Apr 2023",
+    "credential_id": "2D019CC7ED6D-2D0196D1226B-860DA5509F",
+    "skills": "Docker"
+  },
+  {
+    "title": "Deep Reinforcement learning",
+    "issuer": "Hugging Face",
+    "date_issued": "Apr 2023",
+    "credential_id": "Shivraj8615",
+    "skills": "Hugging Face, Artificial Intelligence (AI)"
+  },
+  {
+    "title": "#MLOpsGenius Certificate",
+    "issuer": "Valohai",
+    "date_issued": "Mar 2023",
+    "credential_id": "",
+    "skills": "MLOps"
+  },
+  {
+    "title": "Intel Distribution OpenVino Toolkit Online Training",
+    "issuer": "Intel",
+    "date_issued": "Mar 2022",
+    "credential_id": "",
+    "skills": ""
+  },
+  {
+    "title": "Get Started with Tableau",
+    "issuer": "Tableau",
+    "date_issued": "Oct 2022",
+    "credential_id": "eaxfgzzfbuvp",
+    "skills": "Data Science, Statistical Analysis"
+  },
+  {
+    "title": "D101: Dremio Fundamentals",
+    "issuer": "Dremio",
+    "date_issued": "Oct 2022",
+    "credential_id": "186a0f3773f24743bab4c3d3a574b032",
+    "skills": "Data Science, Data Analysis"
+  },
+  {
+    "title": "Supervised Machine Learning: Regression and Classification",
+    "issuer": "DeepLearning.AI",
+    "date_issued": "Oct 2022",
+    "credential_id": "6EME3UAUBCNM",
+    "skills": "Data Science, Statistical Analysis"
+  },
+  {
+    "title": "Introduction to Serverless Databases and CockroachDB Serverless",
+    "issuer": "Cockroach Labs",
+    "date_issued": "Sep 2022",
+    "credential_id": "fb24d0c46ce84efcb6de3668050f4630",
+    "skills": "Data Science, Data Analysis"
+  },
+  {
+    "title": "Getting Started with SQL for Application Developers",
+    "issuer": "Cockroach Labs",
+    "date_issued": "Sep 2022",
+    "credential_id": "fbb11f8649d34badb353dfb7414ac32a",
+    "skills": "Data Science, Data Analysis"
+  },
+  {
+    "title": "M001: MongoDB Basics",
+    "issuer": "MongoDB",
+    "date_issued": "Jul 2022",
+    "credential_id": "e5fe49cf-cfd9-4d4f-a774-237e1e89f428",
+    "skills": "Data Science, Data Analytics"
+  },
+  {
+    "title": "Machine Learning with Python",
+    "issuer": "freeCodeCamp",
+    "date_issued": "Jul 2022",
+    "credential_id": "",
+    "skills": "Data Science, Analytical Skills"
+  },
+  {
+    "title": "Intermediate SQL Queries",
+    "issuer": "DataCamp",
+    "date_issued": "Jul 2022",
+    "credential_id": "7d30835f88be0530b4f5a7fd7768aced83bb4036",
+    "skills": "Data Science, Data Analytics"
+  },
+  {
+    "title": "Machine Learning to Deep Learning: A Journey for Remote Sensing Data Classification",
+    "issuer": "Indian Institute of Remote Sensing (IIRS), Indian Space Research Organization (ISRO)",
+    "date_issued": "Jul 2022",
+    "credential_id": "128e2294a12492056b54248a7b259eea",
+    "skills": "Data Science, Analytical Skills"
+  },
+  {
+    "title": "Introduction to Machine Learning in Production",
+    "issuer": "Coursera",
+    "date_issued": "Jul 2022",
+    "credential_id": "YCJP68KS8XZK",
+    "skills": "Data Science, MLOps"
+  },
+  {
+    "title": "Launching into Machine Learning",
+    "issuer": "Coursera",
+    "date_issued": "Jul 2022",
+    "credential_id": "BCW4L89L6HLL",
+    "skills": "Data Science, Artificial Intelligence (AI)"
+  },
+  {
+    "title": "Introduction to Natural Language Processing",
+    "issuer": "Analytics Vidhya",
+    "date_issued": "May 2022",
+    "credential_id": "9ops0xpoqk",
+    "skills": "Data Science, Artificial Intelligence (AI)"
+  },
+  {
+    "title": "Data Analysis with Python",
+    "issuer": "freeCodeCamp",
+    "date_issued": "Feb 2022",
+    "credential_id": "",
+    "skills": "Data Science, NumPy"
+  },
+  {
+    "title": "Fundamentals of Deep Learning",
+    "issuer": "NVIDIA",
+    "date_issued": "Feb 2022",
+    "credential_id": "cc7deeec403940c0857b3ffadaef1e05",
+    "skills": "Data Science, Artificial Intelligence (AI)"
+  },
+  {
+    "title": "Intermediate Machine Learning",
+    "issuer": "Kaggle",
+    "date_issued": "Jan 2022",
+    "credential_id": "",
+    "skills": "Data Science, Analytical Skills"
+  },
+  {
+    "title": "Intro to Machine Learning",
+    "issuer": "Kaggle",
+    "date_issued": "Jan 2022",
+    "credential_id": "",
+    "skills": "Data Science, Analytical Skills"
+  },
+  {
+    "title": "Pandas",
+    "issuer": "Kaggle",
+    "date_issued": "Sep 2021",
+    "credential_id": "",
+    "skills": "Data Science, Pandas (Software)"
+  },
+  {
+    "title": "Python",
+    "issuer": "Kaggle",
+    "date_issued": "Aug 2021",
+    "credential_id": "",
+    "skills": "Data Science, Pandas (Software)"
+  },
+  {
+    "title": "Machine Learning",
+    "issuer": "Coursera",
+    "date_issued": "Nov 2021",
+    "credential_id": "4\ufeff7\ufeff6\ufeff8\ufeffB\ufeffA\ufeffP\ufeffC\ufeffM\ufeffY\ufeffK\ufeffA",
+    "skills": "Data Science, Statistical Analysis"
+  }
+]

@@ -40,9 +40,9 @@
             
             <div class="system-specs">
                 <p>[SYSTEM INITIALIZED: SECURE CLIENT SHELL V4.0.1]</p>
-                <p>HOST: mainframe.shivesh.dev | OS: Architecture-V4-Core</p>
-                <p>ROLE: System Design & Architect @ Forbes Marshall</p>
-                <p>CREDENTIALS: B.Tech ME (SMVDU) | ML Dev (Nvidia) | Researcher (IITG)</p>
+                <p>HOST: {{ profile.host_label or 'mainframe.shivesh.dev' }} | OS: Architecture-V4-Core</p>
+                <p>ROLE: {{ profile.role_banner or profile.headline }}</p>
+                <p>CREDENTIALS: {{ profile.credentials_banner }}</p>
                 <p>Type <span class="highlight">help</span> to list available commands and start exploring.</p>
                 <p class="separator">========================================================</p>
             </div>
@@ -55,9 +55,9 @@
                     <span class="command-entered">profile</span>
                 </div>
                 <div class="output-content">
-                    <p class="section-title">ABOUT SHIVESH RAJ</p>
-                    <p>I am a Mechanical Engineer passionate about making processes smarter, faster, and more efficient through automation and digital transformation. With hands-on experience in Docker, Kubernetes, CI/CD pipelines, and cloud platforms (OCI & GCP), I specialize in bridging the gap between mechanical systems and cloud-native software solutions.</p>
-                    <p><strong>Core Strengths:</strong> Process Automation | Cloud-Native Deployments | CI/CD | Kubernetes | Mechanical Systems Optimization</p>
+                    <p class="section-title">ABOUT {{ (profile.full_name or 'SHIVESH RAJ') | upper }}</p>
+                    <p>{{ profile.bio }}</p>
+                    <p><strong>Core Strengths:</strong> {{ profile.core_strengths }}</p>
                     <p class="tip">Type <span class="highlight">help</span> or <span class="highlight">experience</span> to see work history.</p>
                 </div>
             </div>
