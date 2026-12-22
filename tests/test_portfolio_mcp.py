@@ -10,6 +10,7 @@ import app as flask_app
 import db
 import mailer
 import mcp_server
+import server
 
 
 def test_flask_health_and_api_routes(monkeypatch):
@@ -137,3 +138,37 @@ def test_mcp_db_bearer_auth_enforced(monkeypatch):
             },
         )
         assert authed.status_code == 200
+
+
+def test_unified_app_serves_web_and_protected_mcp(monkeypatch):
+    monkeypatch.setattr(flask_app.db, "get_profile", lambda: {"full_name": "Shivesh Raj", "headline": "Architect"})
+    monkeypatch.setattr(
+        mcp_server.db,
+        "verify_mcp_session_token",
+        lambda tok, session_id=None: (tok == "valid-db-code", 1 if tok == "valid-db-code" else None),
+    )
+    monkeypatch.setattr(mcp_server.db, "bind_mcp_token_session", lambda token_id, session_id: None)
+
+    unified = server.create_unified_app()
+    with TestClient(unified) as client:
+        assert client.get("/").status_code == 200
+        assert client.get("/api/profile").json()["full_name"] == "Shivesh Raj"
+        assert client.post("/mcp", json={"jsonrpc": "2.0", "id": 1, "method": "initialize"}).status_code == 401
+        ok = client.post(
+            "/mcp",
+            headers={
+                "Authorization": "Bearer valid-db-code",
+                "Accept": "application/json, text/event-stream",
+            },
+            json={
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "initialize",
+                "params": {
+                    "protocolVersion": "2024-11-05",
+                    "capabilities": {},
+                    "clientInfo": {"name": "pytest", "version": "1.0"},
+                },
+            },
+        )
+        assert ok.status_code == 200

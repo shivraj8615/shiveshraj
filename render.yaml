@@ -1,13 +1,15 @@
 services:
   - type: web
-    name: portfolio-terminal-web
+    name: portfolio-terminal
     runtime: docker
     plan: free
     dockerfilePath: ./Dockerfile
-    dockerCommand: gunicorn --bind 0.0.0.0:${PORT:-5000} --workers 2 --threads 4 app:app
+    dockerCommand: python server.py
     healthCheckPath: /health
     envVars:
       - key: DATABASE_URL
+        sync: false
+      - key: MCP_PUBLIC_URL
         sync: false
       - key: CACHE_TTL_SECONDS
         value: "300"
@@ -25,20 +27,5 @@ services:
         sync: false
       - key: ALERT_EMAIL_TO
         sync: false
-
-  - type: web
-    name: portfolio-terminal-mcp
-    runtime: docker
-    plan: free
-    dockerfilePath: ./Dockerfile
-    dockerCommand: python mcp_server.py
-    healthCheckPath: /health
-    envVars:
-      - key: DATABASE_URL
-        sync: false
-      - key: MCP_PORT
-        value: "8001"
-      - key: MCP_API_TOKEN
-        sync: false
-      - key: CACHE_TTL_SECONDS
-        value: "300"
+      - key: LOG_LEVEL
+        value: INFO

@@ -6,8 +6,10 @@ The FastMCP server exposes structured CockroachDB CRUD tools over **Streamable H
 <YOUR_MCP_BASE_URL>/mcp
 ```
 
-- **Local Docker**: `http://localhost:8001/mcp`
-- **Render / Production**: `https://<your-mcp-service>.onrender.com/mcp`
+- **Local Docker**: `http://localhost:5000/mcp`
+- **Render / Production**: `https://<your-render-service>.onrender.com/mcp`
+
+Both the portfolio website (`https://<your-render-service>.onrender.com/`) and the MCP server (`https://<your-render-service>.onrender.com/mcp`) run in a **single container** on one port.
 
 ---
 
@@ -24,7 +26,7 @@ To request a new one-time token anytime:
 curl -X POST https://<your-mcp-service>.onrender.com/auth/request-token
 ```
 
-*(Locally: `curl -X POST http://localhost:8001/auth/request-token`)*
+*(Locally: `curl -X POST http://localhost:5000/auth/request-token`)*
 
 Check your configured inbox (`ALERT_EMAIL_TO`) for the Bearer token.
 
@@ -48,7 +50,7 @@ Use this configuration in Claude Code, Cursor, Antigravity, or any MCP-compatibl
 }
 ```
 
-For local testing, replace the URL with `http://localhost:8001/mcp`.
+For local testing, replace the URL with `http://localhost:5000/mcp`.
 
 ---
 

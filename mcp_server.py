@@ -478,10 +478,10 @@ def issue_and_email_one_time_token(label: str = "mcp-connection") -> dict[str, A
 
 
 class BearerAuthMiddleware(BaseHTTPMiddleware):
-    """Enforce DB-backed single-connection + 30-min inactivity Bearer auth."""
+    """Enforce DB-backed single-connection + 30-min inactivity Bearer auth on /mcp."""
 
     async def dispatch(self, request: Request, call_next):
-        if request.url.path in ("/health", "/auth/request-token"):
+        if not request.url.path.startswith("/mcp"):
             return await call_next(request)
 
         auth_header = request.headers.get("authorization", "")
