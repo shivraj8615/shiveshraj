@@ -84,7 +84,7 @@ def test_smtp_mailer_sends_tls_email(monkeypatch):
 
     mock_smtp = MagicMock()
     monkeypatch.setattr(mailer.db, "update_message_email_status", lambda *args, **kwargs: None)
-    with patch("mailer.smtplib.SMTP") as smtp_cls:
+    with patch("mailer._IPv4SMTP") as smtp_cls:
         smtp_cls.return_value.__enter__.return_value = mock_smtp
         ok = mailer.send_contact_alert({"id": 1, "name": "Bob", "email": "bob@test.com", "message": "Hi"})
         assert ok is True
